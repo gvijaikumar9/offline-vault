@@ -86,3 +86,7 @@ Publish on GitHub with a tag `v<version>`. The app's opt-in update check (Settin
 `https://api.github.com/repos/gvijaikumar9/offline-vault/releases/latest` and links to the release page; it is the
 app's only network code (`src-tauri/src/updates.rs`) and sends no vault data. Change `RELEASES_REPO` there and
 `bundle.homepage` in `tauri.conf.json` if the repository name differs.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
