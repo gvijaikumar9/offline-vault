@@ -1,0 +1,1 @@
+{"default":{"identifier":"default","description":"Main window. Deliberately minimal: the UI may only call this app's own commands and listen for its events. No HTTP, shell, file-system, dialog, window or path access from the UI: file dialogs and all vault I/O happen in Rust.","local":true,"windows":["main"],"permissions":["core:event:allow-listen","core:event:allow-unlisten"]}}

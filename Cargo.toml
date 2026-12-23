@@ -1,0 +1,22 @@
+[workspace]
+resolver = "3"
+members = ["crates/vault-core", "src-tauri"]
+
+# Optimize only the crypto crates in debug builds, or Argon2 makes tests crawl.
+# (Optimizing *all* deps, e.g. the huge `windows` crate, exhausts RAM.)
+[profile.dev.package.rust-argon2]
+opt-level = 3
+[profile.dev.package.blake2b_simd]
+opt-level = 3
+[profile.dev.package.chacha20]
+opt-level = 3
+[profile.dev.package.sha2]
+opt-level = 3
+[profile.dev.package.keepass]
+opt-level = 3
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

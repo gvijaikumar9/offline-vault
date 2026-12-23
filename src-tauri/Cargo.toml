@@ -1,0 +1,20 @@
+[package]
+name = "offline-vault"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+arboard = "3.7.0"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+# Only used by the opt-in update check (updates.rs). Pure-Rust TLS, Mozilla root certificates.
+ureq = { version = "3.6.0", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+vault-core = { version = "0.1.0", path = "../crates/vault-core" }
+zeroize = "1.9.2"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }

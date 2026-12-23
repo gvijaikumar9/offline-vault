@@ -1,0 +1,24 @@
+# Build output
+/target
+dist/
+node_modules/
+/release
+
+# Never commit vaults, their backups or exports
+*.kdbx
+*.kdbx.bak*
+*.kdbx.bak-new
+.vault-*.tmp
+*.csv
+!crates/vault-core/tests/fixtures/*.kdbx
+
+# Portable-mode data (settings, WebView profile) if the app is run from the repo
+data/
+offline-vault.portable
+
+# Local environment and editor files
+.env
+.env.*
+.vscode/
+.idea/
+*.log
