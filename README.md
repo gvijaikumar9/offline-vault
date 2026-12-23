@@ -28,7 +28,7 @@ Get it from [Releases](https://github.com/gvijaikumar9/offline-vault/releases/la
 
 - **Windows 10 / 11:** installer, MSI or portable zip
 - **macOS 11+:** universal dmg (Apple Silicon and Intel)
-- Linux will follow.
+- **Linux x86_64** (glibc 2.34+: Ubuntu 22.04+, Debian 12+, Fedora 35+): `.deb`, `.rpm` or AppImage
 
 The builds are not code-signed or notarized yet. On Windows, SmartScreen may warn on first run (More info, then Run
 anyway). On macOS, the first open is blocked once: allow it in System Settings > Privacy & Security > Open Anyway.
@@ -112,6 +112,10 @@ Helper for manual checks: `VAULT_PW=... cargo run --example interop -p vault-cor
 | `OfflineVault_<v>_x64_en-US.msi` | MSI for managed / IT deployment |
 | `OfflineVault_<v>_x64-portable.zip` | Unzip and run. The `offline-vault.portable` marker keeps settings and the WebView profile in a `data` folder beside the exe; vaults inside the folder are remembered by relative path (USB drives) |
 | `SHA256SUMS.txt` | Publish with the release |
+
+macOS and Linux are built on GitHub Actions: after the release exists, run **Release (macOS)** and **Release (Linux)**
+from the Actions tab with the tag (`.github/workflows/release-*.yml`). Each runs the tests, builds, and attaches its
+files and checksums to the release.
 
 Publish on GitHub with a tag `v<version>`. The app's opt-in update check (Settings, off by default) reads
 `https://api.github.com/repos/gvijaikumar9/offline-vault/releases/latest` and links to the release page; it is the
