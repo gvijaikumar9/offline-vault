@@ -20,12 +20,12 @@
   "bundle": {
     "active": true,
     "targets": "all",
-    "publisher": "Offline Vault",
+    "publisher": "G Vijai Kumar",
     "homepage": "https://github.com/gvijaikumar9/offline-vault",
     "category": "Utility",
     "shortDescription": "Offline password manager (KeePass KDBX 4)",
     "longDescription": "An offline password manager. Vaults are KeePass KDBX 4 files encrypted with Argon2id and ChaCha20, compatible with KeePassXC.",
-    "copyright": "Copyright (c) 2026 Offline Vault contributors",
+    "copyright": "Copyright (c) 2026 G Vijai Kumar",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",

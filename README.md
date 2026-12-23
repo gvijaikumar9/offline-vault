@@ -3,6 +3,25 @@
 An offline, cross-platform password manager (Windows, macOS, Linux). No telemetry, no accounts, no cloud.
 The only network code is an opt-in update check (off by default; see [Releases](#releases-windows)).
 
+![Offline Vault main window: sidebar with tags, entry list and entry details](docs/screenshots/03-favorites-dark.png)
+
+## Features
+
+- Vaults are standard KeePass **KDBX 4** files (Argon2id + ChaCha20), so KeePassXC and other KeePass apps open them too
+- Favorites, tags, search, filter and sort
+- Password generator, strength meter and **password health** (weak, reused, old, missing)
+- Read-only history of earlier versions, and a Recycle Bin
+- Import from Bitwarden, 1Password, Chrome / Edge and KeePassXC CSV files; CSV export
+- Auto-lock, clipboard clearing, light and dark themes
+- Installer, MSI and a portable build for USB drives
+
+| | |
+|---|---|
+| ![Password health view with weak, reused, old and no-password filters](docs/screenshots/04-password-health-dark.png) | ![New entry form with password generator options](docs/screenshots/09-new-entry-dark.png) |
+| ![Recycle Bin with Restore and Delete permanently](docs/screenshots/05-recycle-bin-light.png) | ![Settings: theme, update check, auto-lock and clipboard clearing](docs/screenshots/07-settings-light.png) |
+
+More in [docs/screenshots](docs/screenshots/).
+
 ## Layout
 
 | Path | What |
