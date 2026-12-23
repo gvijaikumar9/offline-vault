@@ -24,9 +24,15 @@ More in [docs/screenshots](docs/screenshots/).
 
 ## Download
 
-Windows: get the installer, MSI or portable zip from [Releases](https://github.com/gvijaikumar9/offline-vault/releases/latest).
-macOS and Linux builds will follow. The builds are not code-signed yet, so Windows SmartScreen may warn on first run
-(More info, then Run anyway); check the file against `SHA256SUMS.txt` first.
+Get it from [Releases](https://github.com/gvijaikumar9/offline-vault/releases/latest):
+
+- **Windows 10 / 11:** installer, MSI or portable zip
+- **macOS 11+:** universal dmg (Apple Silicon and Intel)
+- Linux will follow.
+
+The builds are not code-signed or notarized yet. On Windows, SmartScreen may warn on first run (More info, then Run
+anyway). On macOS, the first open is blocked once: allow it in System Settings > Privacy & Security > Open Anyway.
+Check the file against `SHA256SUMS.txt` first.
 
 ## Layout
 
