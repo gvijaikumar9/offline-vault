@@ -1,0 +1,89 @@
+# Builds the macOS release (one universal app for Apple Silicon and Intel) and
+# attaches it to an existing GitHub release. Run it from the Actions tab
+# ("Run workflow") after the release for that version exists.
+#
+# The app is ad-hoc signed, not notarized: on first open macOS says it cannot
+# verify the developer. Users allow it once in System Settings > Privacy & Security.
+name: Release (macOS)
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to attach the build to, e.g. v0.1.0"
+        required: true
+      ref:
+        description: "Branch, tag or commit to build (default: the tag)"
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    env:
+      TAG: ${{ inputs.tag }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || inputs.tag }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Rust toolchain (both Mac architectures)
+        run: |
+          rustup update stable
+          rustup default stable
+          rustup target add aarch64-apple-darwin x86_64-apple-darwin
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: macos-cargo-${{ hashFiles('Cargo.lock') }}
+
+      - name: Version must match the tag
+        run: |
+          v=$(node -p "require('./package.json').version")
+          echo "VERSION=$v" >> "$GITHUB_ENV"
+          if [ "v$v" != "$TAG" ]; then echo "package.json is $v but tag is $TAG"; exit 1; fi
+
+      - name: Install npm packages (exactly as locked)
+        run: npm ci
+
+      - name: Tests
+        run: cargo test --workspace
+
+      - name: Build universal app and dmg
+        run: npx tauri build --target universal-apple-darwin --bundles app,dmg
+
+      - name: Collect release files
+        run: |
+          mkdir -p out
+          dmg=$(ls target/universal-apple-darwin/release/bundle/dmg/*.dmg)
+          cp "$dmg" "out/OfflineVault_${VERSION}_universal.dmg"
+          cd out
+          shasum -a 256 *.dmg | tee SHA256SUMS-macos.txt
+          codesign -dv "../target/universal-apple-darwin/release/bundle/macos/Offline Vault.app" 2>&1 | head -5
+          lipo -archs "../target/universal-apple-darwin/release/bundle/macos/Offline Vault.app/Contents/MacOS/offline-vault"
+
+      - name: Attach to the release
+        run: |
+          gh release upload "$TAG" out/OfflineVault_${VERSION}_universal.dmg --clobber
+          # Add the dmg's checksum to the release's SHA256SUMS.txt.
+          mkdir -p sums
+          gh release download "$TAG" -p SHA256SUMS.txt -D sums --clobber || true
+          touch sums/SHA256SUMS.txt
+          grep -v '_universal\.dmg' sums/SHA256SUMS.txt > sums/new.txt || true
+          cat out/SHA256SUMS-macos.txt >> sums/new.txt
+          mv sums/new.txt sums/SHA256SUMS.txt
+          cat sums/SHA256SUMS.txt
+          gh release upload "$TAG" sums/SHA256SUMS.txt --clobber
