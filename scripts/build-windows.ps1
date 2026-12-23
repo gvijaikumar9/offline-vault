@@ -3,8 +3,8 @@
   Build the Windows release: installer (.exe), MSI, portable .zip and checksums.
 .DESCRIPTION
   Output goes to release\<version>\ :
-    Offline Vault_<v>_x64-setup.exe     per-user installer (no admin rights)
-    Offline Vault_<v>_x64_en-US.msi     for IT / managed deployment
+    OfflineVault_<v>_x64-setup.exe      per-user installer (no admin rights)
+    OfflineVault_<v>_x64_en-US.msi      for IT / managed deployment
     OfflineVault_<v>_x64-portable.zip   unzip and run; settings stay in the folder
     SHA256SUMS.txt                      checksums to publish with the release
   Runs the test suite first (skip with -SkipTests) and installs npm packages
@@ -40,8 +40,11 @@ try {
     if (Test-Path $out) { Remove-Item $out -Recurse -Force }
     New-Item -ItemType Directory -Force $out | Out-Null
 
-    Copy-Item (Get-ChildItem "$bundle\nsis\*_${version}_x64-setup.exe").FullName $out
-    Copy-Item (Get-ChildItem "$bundle\msi\*_${version}_x64_*.msi").FullName $out
+    # No spaces in release file names: GitHub turns them into dots on upload,
+    # which would no longer match SHA256SUMS.txt.
+    Copy-Item (Get-ChildItem "$bundle\nsis\*_${version}_x64-setup.exe").FullName (Join-Path $out "OfflineVault_${version}_x64-setup.exe")
+    $msi = Get-ChildItem "$bundle\msi\*_${version}_x64_*.msi"
+    Copy-Item $msi.FullName (Join-Path $out ($msi.Name -replace '^.*?_', 'OfflineVault_'))
 
     # ---- portable .zip: the exe, the marker that switches on portable mode, a readme.
     $stageName = "OfflineVault_$version"

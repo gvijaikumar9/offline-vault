@@ -22,6 +22,12 @@ The only network code is an opt-in update check (off by default; see [Releases](
 
 More in [docs/screenshots](docs/screenshots/).
 
+## Download
+
+Windows: get the installer, MSI or portable zip from [Releases](https://github.com/gvijaikumar9/offline-vault/releases/latest).
+macOS and Linux builds will follow. The builds are not code-signed yet, so Windows SmartScreen may warn on first run
+(More info, then Run anyway); check the file against `SHA256SUMS.txt` first.
+
 ## Layout
 
 | Path | What |
@@ -96,8 +102,8 @@ Helper for manual checks: `VAULT_PW=... cargo run --example interop -p vault-cor
 
 | File | What it is |
 |---|---|
-| `Offline Vault_<v>_x64-setup.exe` | Per-user installer (no admin rights) |
-| `Offline Vault_<v>_x64_en-US.msi` | MSI for managed / IT deployment |
+| `OfflineVault_<v>_x64-setup.exe` | Per-user installer (no admin rights) |
+| `OfflineVault_<v>_x64_en-US.msi` | MSI for managed / IT deployment |
 | `OfflineVault_<v>_x64-portable.zip` | Unzip and run. The `offline-vault.portable` marker keeps settings and the WebView profile in a `data` folder beside the exe; vaults inside the folder are remembered by relative path (USB drives) |
 | `SHA256SUMS.txt` | Publish with the release |
 
